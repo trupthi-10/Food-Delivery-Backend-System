@@ -5,9 +5,6 @@ import math
 
 app = FastAPI()
 
-# -----------------------
-# Day 1 — Basic Setup
-# -----------------------
 
 @app.get("/")
 def home():
@@ -25,10 +22,6 @@ menu = [
 orders = []
 order_counter = 1
 cart = []
-
-# -----------------------
-# Helpers (must be before use)
-# -----------------------
 
 def find_menu_item(item_id):
     for item in menu:
@@ -57,7 +50,7 @@ def filter_menu_logic(category, max_price, is_available):
     return result
 
 # -----------------------
-# Day 1 — GET APIs
+#  GET APIs
 # -----------------------
 
 @app.get("/menu")
@@ -77,7 +70,7 @@ def menu_summary():
     }
 
 # -----------------------
-# Day 3 — Filter (FIXED POSITION)
+# Filter
 # -----------------------
 
 @app.get("/menu/filter")
@@ -90,7 +83,7 @@ def filter_menu(
     return {"items": result, "count": len(result)}
 
 # -----------------------
-# Day 6 — Search, Sort, Pagination (FIXED POSITION)
+# Search, Sort, Pagination 
 # -----------------------
 
 @app.get("/menu/search")
@@ -163,10 +156,6 @@ def browse_menu(
         "items": result[start:start+limit]
     }
 
-# -----------------------
-# ❗ KEEP THIS LAST (VERY IMPORTANT)
-# -----------------------
-
 @app.get("/menu/{item_id}")
 def get_item(item_id: int):
     item = find_menu_item(item_id)
@@ -174,17 +163,9 @@ def get_item(item_id: int):
         return {"error": "Item not found"}
     return item
 
-# -----------------------
-# Orders
-# -----------------------
-
 @app.get("/orders")
 def get_orders():
     return {"orders": orders, "total_orders": len(orders)}
-
-# -----------------------
-# Pydantic Models
-# -----------------------
 
 class OrderRequest(BaseModel):
     customer_name: str = Field(min_length=2)
